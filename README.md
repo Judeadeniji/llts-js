@@ -1,35 +1,28 @@
 # LLTS-JS
 
-A custom language parser and compiler written in TypeScript.
+TypeScript prototype of **LLTS** (**Low Level TypeScript**) — a learning implementation of the scanner, parser, compiler, and VM.
 
-**LLTS** stands for **Low Level TypeScript**. Note that this is **not** a "TypeScript to LLVM" compiler; it simply means the language implementation itself is written in JavaScript/TypeScript.
+The forward-path Zig implementation (tests, examples, stdlib, docs) lives in [`llts-zig`](../llts-zig).
 
-> **Note**: This project is a personal learning experiment to understand how compilers, parsers, and ASTs work. It is not intended for production use.
+> Personal learning experiment — not production software.
 
-## Features
-
-- **Custom Syntax**: Supports function declarations (`@func`), variable registers (`$var`), and basic arithmetic.
-- **Hand-written Parser**: Implements a recursive descent parser.
-- **AST Generation**: Produces a structured Abstract Syntax Tree.
-- **Built with Bun**: Fast runtime and development.
-
-## Installation
+## Setup
 
 ```bash
 bun install
 ```
 
-## Usage
-
-To parse a file:
+## Run
 
 ```bash
-bun run src/index.ts -i examples/functions.lls
+bun run src/index.ts -i ../llts-zig/examples/functions.lls
 ```
+
+(Or copy/keep local samples; the canonical `examples/` and language suite are in `llts-zig`.)
 
 ## Example
 
-```typescript
+```lls
 @func add(a: i32, b: i32): i32 {
     return a + b;
 }
@@ -37,7 +30,7 @@ bun run src/index.ts -i examples/functions.lls
 @func main() {
     $a = 1;
     $b = 2;
-    $c = add($a, $b);
-    print($c);
+    $c = add(a, b);
+    print(c);
 }
 ```

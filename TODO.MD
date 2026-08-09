@@ -39,7 +39,8 @@
 - [x] `std/io`: file/stdin helpers via host `__*` bindings.
 
 ### Tooling
-- [x] Basic test suite (`bun test tests/`).
+- [x] Prototype CLI via `bun run src/index.ts`.
+- [x] Language suite + examples moved to `llts-zig`.
 
 ---
 
@@ -103,7 +104,7 @@
 - [ ] **VM string encoding / byte heap type** — today strings are JS strings + heap `[len][charCode…]`; a real tagged byte buffer / unified encoding is later.
 - [ ] **Runtime-enforced fixed buffers** — `[N]T` is compile-time only; capacity traps / non-growing buffers later.
 - [ ] **UTF-8 vs code-unit length** — `len` / `[N]byte` inference currently use JS UTF-16 code units; revisit UTF-8 byte vs code-point policy later.
-- [x] **Zig rewrite of compiler/VM** — moved to sibling repo `llts-zig` (scanner → parser → compile → stack VM). This JS tree remains the language prototype/reference.
+- [x] **Zig rewrite of compiler/VM** — moved to sibling repo [`llts-zig`](../llts-zig) (sources, `std/`, `examples/`, and the language test suite). This JS tree remains a prototype/reference.
 
 ---
 
